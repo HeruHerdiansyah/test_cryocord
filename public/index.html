@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM + ERPNext Dashboard</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+  <div class="header">
+    <h1>CRM + ERPNext Dashboard</h1>
+    <a href="/api/docs" target="_blank">Swagger API Docs</a>
+  </div>
+
+  <div class="container">
+    <div class="status-bar">
+      <div class="card stat"><div class="number" id="leadCount">0</div><div class="label">Leads</div></div>
+      <div class="card stat"><div class="number" id="contractCount">0</div><div class="label">Contracts</div></div>
+      <div class="card stat"><div class="number" id="signedCount">0</div><div class="label">Signed</div></div>
+      <div class="card stat"><div class="number" id="invoicedCount">0</div><div class="label">Invoiced</div></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('leads')">Leads</div>
+      <div class="tab" onclick="switchTab('contracts')">Contracts</div>
+      <div class="tab" onclick="switchTab('actions')">Quick Actions</div>
+    </div>
+
+    <div id="tab-leads" class="tab-content active">
+      <div class="card">
+        <h2>Create Lead</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="leadName" placeholder="John Tan">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="leadEmail" placeholder="john@example.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" id="leadPhone" placeholder="+60123456789">
+          </div>
+          <div class="form-group">
+            <label>Source</label>
+            <input type="text" id="leadSource" placeholder="website">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Assigned To</label>
+          <input type="text" id="leadAssignedTo" placeholder="salesperson_1">
+        </div>
+        <button onclick="createLead()">Create Lead</button>
+      </div>
+
+      <div class="card">
+        <h2>Leads</h2>
+        <div class="toolbar">
+          <input type="text" id="leadsSearch" placeholder="Search name, email, phone..." oninput="debounceLeads()">
+          <select id="leadsSortBy" onchange="loadLeads(1)">
+            <option value="created_at">Sort: Created At</option>
+            <option value="name">Sort: Name</option>
+            <option value="email">Sort: Email</option>
+            <option value="source">Sort: Source</option>
+            <option value="assigned_to">Sort: Assigned To</option>
+            <option value="stage">Sort: Stage</option>
+            <option value="updated_at">Sort: Updated At</option>
+          </select>
+          <button class="sort-dir secondary" id="leadsSortDir" onclick="toggleLeadsSortDir()">DESC</button>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Stage</th><th>Actions</th></tr></thead>
+          <tbody id="leadsTable"></tbody>
+        </table>
+        <div class="pagination" id="leadsPagination"></div>
+      </div>
+    </div>
+
+    <div id="tab-contracts" class="tab-content">
+      <div class="card">
+        <h2>Contracts</h2>
+        <div class="toolbar">
+          <input type="text" id="contractsSearch" placeholder="Search customer name, title..." oninput="debounceContracts()">
+          <select id="contractsSortBy" onchange="loadContracts(1)">
+            <option value="created_at">Sort: Created At</option>
+            <option value="customer_name">Sort: Customer Name</option>
+            <option value="contract_title">Sort: Contract Title</option>
+            <option value="amount">Sort: Amount</option>
+            <option value="currency">Sort: Currency</option>
+            <option value="status">Sort: Status</option>
+            <option value="payment_status">Sort: Payment Status</option>
+            <option value="invoice_status">Sort: Invoice Status</option>
+            <option value="updated_at">Sort: Updated At</option>
+          </select>
+          <button class="sort-dir secondary" id="contractsSortDir" onclick="toggleContractsSortDir()">DESC</button>
+        </div>
+        <table>
+          <thead><tr><th>Title</th><th>Customer</th><th>Amount</th><th>Status</th><th>Invoice</th><th>Payment</th><th>Actions</th></tr></thead>
+          <tbody id="contractsTable"></tbody>
+        </table>
+        <div class="pagination" id="contractsPagination"></div>
+      </div>
+    </div>
+
+    <div id="tab-actions" class="tab-content">
+      <div class="card">
+        <h2>Quick Actions</h2>
+        <div class="form-group">
+          <label>Contract ID</label>
+          <input type="text" id="actionContractId" placeholder="contract-uuid">
+        </div>
+        <div class="actions">
+          <button onclick="signContract()">Sign Contract</button>
+          <button class="secondary" onclick="getContractStatus()">Check Status</button>
+          <button class="success" onclick="sendPaymentWebhook()">Send Payment Webhook</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>API Response</h2>
+        <div id="response"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

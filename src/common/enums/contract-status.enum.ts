@@ -1,0 +1,8 @@
+export enum ContractStatus {
+  DRAFT = 'DRAFT',
+  PENDING_SIGNATURE = 'PENDING_SIGNATURE',
+  SIGNED = 'SIGNED',
+  INVOICED = 'INVOICED',
+  PAID = 'PAID',
+  CANCELLED = 'CANCELLED',
+}
